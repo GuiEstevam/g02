@@ -1,4 +1,4 @@
-/* ==================== Base ==================== */
+/* Base */
 :root {
   --menta: #d5efca;
   --verde-claro: #a9d79c;
@@ -8,6 +8,7 @@
   --tinta: #14231b;
 
   --margem: clamp(20px, 5vw, 80px);
+  --base: clamp(22px, 3.6svh, 36px);
   --titulo: "Bricolage Grotesque", system-ui, sans-serif;
   --texto: Figtree, system-ui, sans-serif;
   --suaviza: cubic-bezier(.16, 1, .3, 1);
@@ -21,6 +22,7 @@
 html { scroll-behavior: smooth; }
 
 body {
+  position: relative;
   font: 400 1.0625rem/1.65 var(--texto);
   color: var(--tinta);
   background: var(--menta);
@@ -90,7 +92,7 @@ a { color: inherit; }
 
 .botao:active { scale: .97; }
 
-/* ==================== Navbar ==================== */
+/* Navbar */
 .topo {
   position: fixed;
   inset: 0 0 auto;
@@ -149,10 +151,9 @@ a { color: inherit; }
 .topo nav a:hover::after,
 .topo nav a[aria-current]::after { scale: 1; }
 
-/* ==================== Hero ==================== */
-/* Foto em quarto de círculo no canto, com ondas que chegam até a navbar */
+/* Hero */
 .hero {
-  --r: min(52vw, 100svh - 112px); /* raio da foto */
+  --r: min(52vw, 100svh - 112px);
   position: relative;
   display: flex;
   align-items: center;
@@ -221,8 +222,18 @@ a { color: inherit; }
   transform-origin: 100% 100%;
 }
 
-/* ==================== Integrantes ==================== */
-/* Todos em uma linha, com formas variadas e altura em onda */
+/* Integrantes */
+@property --esmaecer {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes revelar-fim {
+  0%, 85% { --esmaecer: 72px; }
+  100% { --esmaecer: 0px; }
+}
+
 .integrantes {
   position: relative;
   display: flex;
@@ -258,7 +269,7 @@ a { color: inherit; }
   align-items: start;
   column-gap: clamp(28px, 2.2vw, 44px);
   margin-top: 28px;
-  padding: 12px; /* espaço do anel dos retratos */
+  padding: 12px;
 }
 
 .integrantes li {
@@ -278,7 +289,7 @@ a { color: inherit; }
   --onda: 1;
 }
 
-.integrantes li:nth-child(4n + 4) { /* folha invertida */
+.integrantes li:nth-child(4n) { /* folha invertida */
   --forma: 70% 0 70% 0 / 35% 0 35% 0;
   --onda: .5;
 }
@@ -332,8 +343,7 @@ a { color: inherit; }
   color: #1c3a29;
 }
 
-/* ==================== Demandante ==================== */
-/* Portal em arco, como a entrada do campus, com as ondas em volta */
+/* Demandante */
 @property --abertura {
   syntax: "<number>";
   inherits: true;
@@ -348,7 +358,7 @@ a { color: inherit; }
   justify-content: end;
   align-items: center;
   min-height: 100svh;
-  padding: 120px var(--margem) clamp(22px, 3.6svh, 36px);
+  padding: 120px var(--margem) calc(var(--base) + clamp(28px, 6svh, 60px) + 2.76rem);
   overflow: hidden;
   text-align: center;
   background: radial-gradient(circle at 50% 100%,
@@ -386,15 +396,17 @@ a { color: inherit; }
 
 .portal .botao { margin-top: 8px; }
 
-.creditos {
-  margin-top: clamp(28px, 6svh, 60px);
+/* Rodapé */
+.rodape {
+  position: absolute;
+  inset: auto var(--margem) var(--base);
+  text-align: center;
   font-size: .95rem;
   line-height: 1.45;
   color: #2f5a40;
 }
 
-/* ==================== Telas menores ==================== */
-/* Integrantes: a mesma linha, deslizando para o lado */
+/* Telas menores */
 @media (max-width: 1180px) {
   .integrantes ul {
     grid-auto-columns: clamp(128px, 17vw, 170px);
@@ -403,6 +415,14 @@ a { color: inherit; }
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scroll-padding: var(--margem);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .integrantes ul {
+      mask-image: linear-gradient(to left, transparent, #000 var(--esmaecer));
+      animation: revelar-fim linear both;
+      animation-timeline: scroll(self inline);
+    }
   }
 
   .integrantes li { scroll-snap-align: start; }
@@ -429,11 +449,10 @@ a { color: inherit; }
 
   .demandante { --r: min(128vw, 100svh - 150px); }
 
-  .creditos { font-size: .88rem; }
+  .rodape { font-size: .88rem; }
 }
 
-/* ==================== Animações ==================== */
-/* A classe .anima só existe com JavaScript e sem "movimento reduzido" */
+/* Animações */
 @keyframes surgir { from { opacity: 0; transform: translateY(36px); } }
 @keyframes descer { from { opacity: 0; transform: translateY(-20px); } }
 @keyframes crescer { from { transform: scale(.55); } }
@@ -442,75 +461,68 @@ a { color: inherit; }
 @keyframes subir { to { transform: translateY(-70px); } }
 @keyframes aproximar { to { transform: scale(1.18); } }
 
-/* Entrada do hero */
-.anima .topo { animation: descer 1s var(--suaviza) .2s backwards; }
-.anima .hero-foto { animation: crescer 1.3s var(--suaviza) backwards; }
+/* .anima é adicionada por js/site.js */
+@media (prefers-reduced-motion: no-preference) {
+  .topo { animation: descer 1s var(--suaviza) .2s backwards; }
+  .hero-foto { animation: crescer 1.3s var(--suaviza) backwards; }
 
-.anima .ondas {
-  animation:
-    espalhar 1.6s var(--suaviza) .1s backwards,
-    respirar 5s ease-in-out 1.8s infinite alternate;
-}
-
-.anima .hero h1 span,
-.anima .hero-texto > :not(h1) { animation: surgir 1s var(--suaviza) var(--atraso, .15s) backwards; }
-
-.anima .hero h1 span:nth-child(2) { --atraso: .25s; }
-.anima .hero h1 span:nth-child(3) { --atraso: .35s; }
-.anima .subtitulo { --atraso: .45s; }
-.anima .chamada { --atraso: .55s; }
-.anima .hero .botao { --atraso: .65s; }
-
-/* Entrada das seções: ficam escondidas até receberem .visivel */
-.anima :is(.integrantes, .demandante):not(.visivel) :is(h2, li, .portal > *, .creditos) {
-  opacity: 0;
-  transform: translateY(44px);
-}
-
-.anima .integrantes:not(.visivel)::before { transform: scale(.4); }
-.anima .demandante:not(.visivel) { --abertura: .55; }
-
-.anima .integrantes::before { transition: transform 1.8s var(--suaviza); }
-.anima .demandante { transition: --abertura 1.5s var(--suaviza); }
-
-.anima :is(.integrantes h2, .integrantes li, .portal > *, .creditos) {
-  transition: opacity .8s var(--atraso, 0s), transform 1s var(--suaviza) var(--atraso, 0s);
-}
-
-.anima .portal > .botao {
-  transition:
-    opacity .8s var(--atraso), transform 1s var(--suaviza) var(--atraso),
-    background .25s, translate .35s var(--suaviza), scale .35s var(--suaviza);
-}
-
-.anima .integrantes li:nth-child(1) { --atraso: .1s; }
-.anima .integrantes li:nth-child(2) { --atraso: .17s; }
-.anima .integrantes li:nth-child(3) { --atraso: .24s; }
-.anima .integrantes li:nth-child(4) { --atraso: .31s; }
-.anima .integrantes li:nth-child(5) { --atraso: .38s; }
-.anima .integrantes li:nth-child(6) { --atraso: .45s; }
-.anima .integrantes li:nth-child(7) { --atraso: .52s; }
-.anima .integrantes li:nth-child(8) { --atraso: .59s; }
-.anima .integrantes li:nth-child(9) { --atraso: .66s; }
-
-.anima .rotulo { --atraso: .35s; }
-.anima .demandante h2 { --atraso: .43s; }
-.anima .resumo { --atraso: .51s; }
-.anima .portal .botao { --atraso: .59s; }
-.anima .creditos { --atraso: .7s; }
-
-/* Profundidade ligada à rolagem, onde o navegador permite */
-@supports (animation-timeline: scroll()) {
-  .anima .hero-texto,
-  .anima .hero-foto img {
-    animation: subir linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 100svh;
+  .ondas {
+    animation:
+      espalhar 1.6s var(--suaviza) .1s backwards,
+      respirar 5s ease-in-out 1.8s infinite alternate;
   }
 
-  .anima .hero-foto img {
-    animation-name: aproximar;
-    transform-origin: 60% 70%;
+  .hero h1 span,
+  .hero-texto > :not(h1) { animation: surgir 1s var(--suaviza) var(--atraso, .15s) backwards; }
+
+  .hero h1 span:nth-child(2) { --atraso: .25s; }
+  .hero h1 span:nth-child(3) { --atraso: .35s; }
+  .subtitulo { --atraso: .45s; }
+  .chamada { --atraso: .55s; }
+  .hero .botao { --atraso: .65s; }
+
+  .anima :is(.integrantes, .demandante):not(.visivel) :is(h2, li, .portal > *),
+  .anima main:has(.demandante:not(.visivel)) + .rodape {
+    opacity: 0;
+    transform: translateY(44px);
+  }
+
+  .anima .integrantes:not(.visivel)::before { transform: scale(.4); }
+  .anima .demandante:not(.visivel) { --abertura: .55; }
+
+  .anima .integrantes::before { transition: transform 1.8s var(--suaviza); }
+  .anima .demandante { transition: --abertura 1.5s var(--suaviza); }
+
+  .anima :is(.integrantes h2, .integrantes li, .portal > *, .rodape) {
+    transition: opacity .8s var(--atraso, 0s), transform 1s var(--suaviza) var(--atraso, 0s);
+  }
+
+  .anima .portal > .botao {
+    transition:
+      opacity .8s var(--atraso), transform 1s var(--suaviza) var(--atraso),
+      background .25s, translate .35s var(--suaviza), scale .35s var(--suaviza);
+  }
+
+  .anima .integrantes li { --atraso: calc(.1s + var(--ordem, 0) * .07s); }
+
+  .anima .rotulo { --atraso: .35s; }
+  .anima .demandante h2 { --atraso: .43s; }
+  .anima .resumo { --atraso: .51s; }
+  .anima .portal .botao { --atraso: .59s; }
+  .anima .rodape { --atraso: .7s; }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-texto,
+    .hero-foto img {
+      animation: subir linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+
+    .hero-foto img {
+      animation-name: aproximar;
+      transform-origin: 60% 70%;
+    }
   }
 }
 

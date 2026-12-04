@@ -1,16 +1,8 @@
-# Sistema
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Editores e ferramentas locais
 .vscode/
 .idea/
 .cursor/
-.claude/
-
-# Temporários e segredos
 *.log
-*.tmp
 .env
-.env.*
