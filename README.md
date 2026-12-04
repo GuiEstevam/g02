@@ -37,6 +37,7 @@ Acesse http://localhost:8000.
 ```text
 css/estilo.css   estilos
 docs/resumo.md   resumo do projeto
+fontes/          fontes Bricolage Grotesque e Figtree
 img/             imagens e ícone
 js/site.js       navegação e animações de entrada
 index.html       conteúdo da página
@@ -57,4 +58,4 @@ Salve a imagem em `img/` e inclua-a no `.retrato` correspondente, em `index.html
 
 ## Licença
 
-O código é distribuído sob a [licença MIT](LICENSE). Textos e imagens não estão incluídos na licença.
+O código é distribuído sob a [licença MIT](LICENSE). Textos e imagens não estão incluídos na licença. As fontes seguem a [SIL Open Font License](fontes/OFL.txt).
