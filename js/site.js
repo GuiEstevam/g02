@@ -4,8 +4,12 @@ const secoes = [...document.querySelectorAll("main > section")];
 const lista = document.querySelector(".integrantes ul");
 
 const atualizarTopo = () => {
+  const secao = secoes.findLast((item) => item.getBoundingClientRect().top <= 32) ?? secoes[0];
+  const distancia = Math.abs(secao.getBoundingClientRect().top);
+
+  topo.dataset.secao = secao.id;
   topo.classList.toggle("rolou", scrollY > 24);
-  topo.dataset.secao = secoes.findLast((secao) => secao.getBoundingClientRect().top <= 32)?.id ?? secoes[0].id;
+  topo.classList.toggle("entre-secoes", distancia > 32);
 };
 addEventListener("scroll", atualizarTopo, { passive: true });
 addEventListener("resize", atualizarTopo);
