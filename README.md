@@ -4,7 +4,7 @@ Site do projeto de extensão **Conecta IFSP Guarulhos: Aproximação Comunitári
 
 O projeto fortalece a relação entre o campus e a comunidade: divulga a instituição, escuta a sociedade, identifica demandas e desenvolve ações extensionistas para atendê-las. O [resumo completo](docs/resumo.md) está em `docs/`.
 
-**Endereço previsto:** https://g002.extencom.gru.br/
+**Endereço:** https://g02.extencom.gru.br/
 
 ## Integrantes
 

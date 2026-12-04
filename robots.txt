@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://g002.extencom.gru.br/sitemap.xml
+Sitemap: https://g02.extencom.gru.br/sitemap.xml
