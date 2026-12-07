@@ -197,6 +197,8 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   transform-origin: 100% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 88px), transparent calc(100% - 8px));
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 88px), transparent calc(100% - 8px));
   background: radial-gradient(circle at 100% 100%,
     transparent calc(var(--r) + 22px),
     var(--verde-vivo) calc(var(--r) + 23px) calc(var(--r) + 37px),
@@ -250,6 +252,8 @@ a { color: inherit; }
   overflow: hidden;
   background: var(--verde);
   transform-origin: 100% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 88px), transparent calc(100% - 8px));
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 88px), transparent calc(100% - 8px));
 }
 
 /* Integrantes */
@@ -269,9 +273,19 @@ a { color: inherit; }
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  padding: 88px var(--margem) 32px;
+  padding: clamp(104px, 12svh, 140px) var(--margem) clamp(96px, 12svh, 140px);
   overflow: hidden;
-  background: var(--verde-claro);
+  background:
+    radial-gradient(125% 150px at 50% 0%, var(--menta) 0%, rgb(213 239 202 / .55) 48%, transparent 100%),
+    radial-gradient(130% 210px at 50% 100%, var(--verde) 0%, rgb(13 75 42 / .82) 38%, rgb(47 158 65 / .32) 70%, transparent 100%),
+    linear-gradient(to bottom,
+      var(--menta) 0%,
+      #bfe3b4 70px,
+      var(--verde-claro) 150px,
+      var(--verde-claro) calc(100% - 180px),
+      #7ec07a calc(100% - 110px),
+      #347c48 calc(100% - 50px),
+      var(--verde) 100%);
 }
 
 .integrantes::before {
@@ -279,6 +293,8 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   transform-origin: 100% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 140px, #000 calc(100% - 160px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 140px, #000 calc(100% - 160px), transparent 100%);
   background: radial-gradient(circle at 100% 0,
     #b6dfaa 0 180px, transparent 181px 230px,
     #b6dfaa 231px 330px, transparent 331px 400px,
